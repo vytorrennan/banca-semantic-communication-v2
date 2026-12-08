@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "semcom"
+version = "0.1.0"
+description = "Semantic communication as a drop-in bit pipe: learned source models + CRC-aided polar coding"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24"]
+
+[project.optional-dependencies]
+# audio needs nothing extra; images use Pillow (AVIF) and imagecodecs (JPEG XL), SSIM from scikit-image
+media = ["Pillow>=10", "imagecodecs>=2024.1", "scikit-image>=0.22"]
+test = ["pytest>=7"]
+
+[tool.setuptools.packages.find]
+include = ["semcom*", "iort*"]
+
+[tool.setuptools.package-data]
+semcom = ["_native/semcore.c"]

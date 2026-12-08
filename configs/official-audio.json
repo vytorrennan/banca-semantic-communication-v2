@@ -1,0 +1,1637 @@
+{
+ "schema": 1,
+ "campaign": "semcom-official-audio-4",
+ "description": "semcom development protocol: strong non-turbo conventional grid, generic + cellular/wifi/iot links | audio: 11 representative channels and k=1024 codes, preregistered for compute (baseline trials take 3-30 s) | LDPC 20 iterations (typical deployed receivers; the 50-iteration decode takes ~22 s per audio message on CPU)",
+ "contracts": {
+  "structured": {
+   "objective": "fidelity",
+   "absolute_tolerances": {},
+   "deadline_ms": 30000,
+   "require_accepted": true
+  },
+  "text": {
+   "objective": "fidelity",
+   "max_cer": 0,
+   "deadline_ms": 30000,
+   "require_accepted": true
+  },
+  "image": {
+   "objective": "fidelity",
+   "lossless": false,
+   "min_psnr_db": 30,
+   "min_ssim": 0.95,
+   "deadline_ms": 30000,
+   "require_accepted": true
+  },
+  "audio": {
+   "objective": "fidelity",
+   "lossless": false,
+   "min_snr_db": 20,
+   "deadline_ms": 30000,
+   "require_accepted": true
+  }
+ },
+ "channels": [
+  {
+   "id": "clean",
+   "name": "clean"
+  },
+  {
+   "id": "awgn-12",
+   "name": "awgn",
+   "esn0_db": 12
+  },
+  {
+   "id": "awgn-4",
+   "name": "awgn",
+   "esn0_db": 4
+  },
+  {
+   "id": "awgn-m3",
+   "name": "awgn",
+   "esn0_db": -3
+  },
+  {
+   "id": "burst",
+   "name": "burst",
+   "enter": 0.01,
+   "leave": 0.1,
+   "p_bad": 0.4,
+   "p_good": 0.001
+  },
+  {
+   "id": "packet-loss",
+   "name": "awgn",
+   "esn0_db": 8,
+   "packet_loss": 0.02
+  },
+  {
+   "id": "fading",
+   "name": "rayleigh",
+   "esn0_db": 8,
+   "pilots": 32
+  },
+  {
+   "id": "cellular-15",
+   "link": "cellular",
+   "esn0_db": 15
+  },
+  {
+   "id": "cellular-5",
+   "link": "cellular",
+   "esn0_db": 5
+  },
+  {
+   "id": "wifi-10",
+   "link": "wifi",
+   "esn0_db": 10
+  },
+  {
+   "id": "iot-10",
+   "link": "iot",
+   "esn0_db": 10
+  }
+ ],
+ "profiles": [
+  {
+   "id": "audio-opus-rs-aaea410aae",
+   "family": "rs",
+   "role": "baseline",
+   "factory": "sembench.baseline:Factory",
+   "modalities": [
+    "audio"
+   ],
+   "settings": {
+    "source": {
+     "name": "opus",
+     "bitrate": 64000
+    },
+    "fec": {
+     "name": "rs",
+     "parity": 32
+    },
+    "repetitions": 1,
+    "framing": "whole"
+   },
+   "upstream_reference": "https://nvlabs.github.io/sionna/phy/index.html"
+  },
+  {
+   "id": "audio-opus-rs-00e075346e",
+   "family": "rs",
+   "role": "baseline",
+   "factory": "sembench.baseline:Factory",
+   "modalities": [
+    "audio"
+   ],
+   "settings": {
+    "source": {
+     "name": "opus",
+     "bitrate": 64000
+    },
+    "fec": {
+     "name": "rs",
+     "parity": 32
+    },
+    "repetitions": 3,
+    "framing": "whole"
+   },
+   "upstream_reference": "https://nvlabs.github.io/sionna/phy/index.html"
+  },
+  {
+   "id": "audio-opus-rs-9f9b0222cd",
+   "family": "rs",
+   "role": "baseline",
+   "factory": "sembench.baseline:Factory",
+   "modalities": [
+    "audio"
+   ],
+   "settings": {
+    "source": {
+     "name": "opus",
+     "bitrate": 64000
+    },
+    "fec": {
+     "name": "rs",
+     "parity": 32
+    },
+    "repetitions": 1,
+    "framing": "whole",
+    "modulation": "16qam"
+   },
+   "upstream_reference": "https://nvlabs.github.io/sionna/phy/index.html"
+  },
+  {
+   "id": "audio-opus-rs-5d37450d11",
+   "family": "rs",
+   "role": "baseline",
+   "factory": "sembench.baseline:Factory",
+   "modalities": [
+    "audio"
+   ],
+   "settings": {
+    "source": {
+     "name": "opus",
+     "bitrate": 64000
+    },
+    "fec": {
+     "name": "rs",
+     "parity": 32
+    },
+    "repetitions": 1,
+    "framing": "whole",
+    "modulation": "64qam"
+   },
+   "upstream_reference": "https://nvlabs.github.io/sionna/phy/index.html"
+  },
+  {
+   "id": "audio-opus-rs-b252020346",
+   "family": "rs",
+   "role": "baseline",
+   "factory": "sembench.baseline:Factory",
+   "modalities": [
+    "audio"
+   ],
+   "settings": {
+    "source": {
+     "name": "opus",
+     "bitrate": 64000
+    },
+    "fec": {
+     "name": "rs",
+     "parity": 32
+    },
+    "repetitions": 1,
+    "framing": "whole",
+    "modulation": "256qam"
+   },
+   "upstream_reference": "https://nvlabs.github.io/sionna/phy/index.html"
+  },
+  {
+   "id": "audio-opus-rs-cd87e28ef7",
+   "family": "rs",
+   "role": "baseline",
+   "factory": "sembench.baseline:Factory",
+   "modalities": [
+    "audio"
+   ],
+   "settings": {
+    "source": {
+     "name": "opus",
+     "bitrate": 64000
+    },
+    "fec": {
+     "name": "rs",
+     "parity": 64
+    },
+    "repetitions": 1,
+    "framing": "whole"
+   },
+   "upstream_reference": "https://nvlabs.github.io/sionna/phy/index.html"
+  },
+  {
+   "id": "audio-opus-rs-2b1878bea1",
+   "family": "rs",
+   "role": "baseline",
+   "factory": "sembench.baseline:Factory",
+   "modalities": [
+    "audio"
+   ],
+   "settings": {
+    "source": {
+     "name": "opus",
+     "bitrate": 64000
+    },
+    "fec": {
+     "name": "rs",
+     "parity": 64
+    },
+    "repetitions": 3,
+    "framing": "whole"
+   },
+   "upstream_reference": "https://nvlabs.github.io/sionna/phy/index.html"
+  },
+  {
+   "id": "audio-opus-rs-01f8c52c6f",
+   "family": "rs",
+   "role": "baseline",
+   "factory": "sembench.baseline:Factory",
+   "modalities": [
+    "audio"
+   ],
+   "settings": {
+    "source": {
+     "name": "opus",
+     "bitrate": 64000
+    },
+    "fec": {
+     "name": "rs",
+     "parity": 64
+    },
+    "repetitions": 1,
+    "framing": "whole",
+    "modulation": "16qam"
+   },
+   "upstream_reference": "https://nvlabs.github.io/sionna/phy/index.html"
+  },
+  {
+   "id": "audio-opus-rs-0c8ed7ebca",
+   "family": "rs",
+   "role": "baseline",
+   "factory": "sembench.baseline:Factory",
+   "modalities": [
+    "audio"
+   ],
+   "settings": {
+    "source": {
+     "name": "opus",
+     "bitrate": 64000
+    },
+    "fec": {
+     "name": "rs",
+     "parity": 64
+    },
+    "repetitions": 1,
+    "framing": "whole",
+    "modulation": "64qam"
+   },
+   "upstream_reference": "https://nvlabs.github.io/sionna/phy/index.html"
+  },
+  {
+   "id": "audio-opus-rs-de2c35947a",
+   "family": "rs",
+   "role": "baseline",
+   "factory": "sembench.baseline:Factory",
+   "modalities": [
+    "audio"
+   ],
+   "settings": {
+    "source": {
+     "name": "opus",
+     "bitrate": 64000
+    },
+    "fec": {
+     "name": "rs",
+     "parity": 64
+    },
+    "repetitions": 1,
+    "framing": "whole",
+    "modulation": "256qam"
+   },
+   "upstream_reference": "https://nvlabs.github.io/sionna/phy/index.html"
+  },
+  {
+   "id": "audio-opus-rs-d8adefe9f0",
+   "family": "rs",
+   "role": "baseline",
+   "factory": "sembench.baseline:Factory",
+   "modalities": [
+    "audio"
+   ],
+   "settings": {
+    "source": {
+     "name": "opus",
+     "bitrate": 64000
+    },
+    "fec": {
+     "name": "rs",
+     "parity": 128
+    },
+    "repetitions": 1,
+    "framing": "whole"
+   },
+   "upstream_reference": "https://nvlabs.github.io/sionna/phy/index.html"
+  },
+  {
+   "id": "audio-opus-rs-effaba2952",
+   "family": "rs",
+   "role": "baseline",
+   "factory": "sembench.baseline:Factory",
+   "modalities": [
+    "audio"
+   ],
+   "settings": {
+    "source": {
+     "name": "opus",
+     "bitrate": 64000
+    },
+    "fec": {
+     "name": "rs",
+     "parity": 128
+    },
+    "repetitions": 3,
+    "framing": "whole"
+   },
+   "upstream_reference": "https://nvlabs.github.io/sionna/phy/index.html"
+  },
+  {
+   "id": "audio-opus-rs-f35c381d7a",
+   "family": "rs",
+   "role": "baseline",
+   "factory": "sembench.baseline:Factory",
+   "modalities": [
+    "audio"
+   ],
+   "settings": {
+    "source": {
+     "name": "opus",
+     "bitrate": 64000
+    },
+    "fec": {
+     "name": "rs",
+     "parity": 128
+    },
+    "repetitions": 1,
+    "framing": "whole",
+    "modulation": "16qam"
+   },
+   "upstream_reference": "https://nvlabs.github.io/sionna/phy/index.html"
+  },
+  {
+   "id": "audio-opus-rs-5a74ae742d",
+   "family": "rs",
+   "role": "baseline",
+   "factory": "sembench.baseline:Factory",
+   "modalities": [
+    "audio"
+   ],
+   "settings": {
+    "source": {
+     "name": "opus",
+     "bitrate": 64000
+    },
+    "fec": {
+     "name": "rs",
+     "parity": 128
+    },
+    "repetitions": 1,
+    "framing": "whole",
+    "modulation": "64qam"
+   },
+   "upstream_reference": "https://nvlabs.github.io/sionna/phy/index.html"
+  },
+  {
+   "id": "audio-opus-rs-2319a5e1dc",
+   "family": "rs",
+   "role": "baseline",
+   "factory": "sembench.baseline:Factory",
+   "modalities": [
+    "audio"
+   ],
+   "settings": {
+    "source": {
+     "name": "opus",
+     "bitrate": 64000
+    },
+    "fec": {
+     "name": "rs",
+     "parity": 128
+    },
+    "repetitions": 1,
+    "framing": "whole",
+    "modulation": "256qam"
+   },
+   "upstream_reference": "https://nvlabs.github.io/sionna/phy/index.html"
+  },
+  {
+   "id": "audio-opus-ldpc5g-422ca4a7c0",
+   "family": "ldpc5g",
+   "role": "baseline",
+   "factory": "sembench.baseline:Factory",
+   "modalities": [
+    "audio"
+   ],
+   "settings": {
+    "source": {
+     "name": "opus",
+     "bitrate": 64000
+    },
+    "fec": {
+     "name": "ldpc5g",
+     "k": 1024,
+     "rate": 0.3333333333333333,
+     "iterations": 20
+    },
+    "repetitions": 1,
+    "framing": "whole"
+   },
+   "upstream_reference": "https://nvlabs.github.io/sionna/phy/index.html"
+  },
+  {
+   "id": "audio-opus-ldpc5g-9f7e847eb5",
+   "family": "ldpc5g",
+   "role": "baseline",
+   "factory": "sembench.baseline:Factory",
+   "modalities": [
+    "audio"
+   ],
+   "settings": {
+    "source": {
+     "name": "opus",
+     "bitrate": 64000
+    },
+    "fec": {
+     "name": "ldpc5g",
+     "k": 1024,
+     "rate": 0.3333333333333333,
+     "iterations": 20
+    },
+    "repetitions": 3,
+    "framing": "whole"
+   },
+   "upstream_reference": "https://nvlabs.github.io/sionna/phy/index.html"
+  },
+  {
+   "id": "audio-opus-ldpc5g-c2dc70ff83",
+   "family": "ldpc5g",
+   "role": "baseline",
+   "factory": "sembench.baseline:Factory",
+   "modalities": [
+    "audio"
+   ],
+   "settings": {
+    "source": {
+     "name": "opus",
+     "bitrate": 64000
+    },
+    "fec": {
+     "name": "ldpc5g",
+     "k": 1024,
+     "rate": 0.3333333333333333,
+     "iterations": 20
+    },
+    "repetitions": 1,
+    "framing": "whole",
+    "modulation": "16qam"
+   },
+   "upstream_reference": "https://nvlabs.github.io/sionna/phy/index.html"
+  },
+  {
+   "id": "audio-opus-ldpc5g-304514b143",
+   "family": "ldpc5g",
+   "role": "baseline",
+   "factory": "sembench.baseline:Factory",
+   "modalities": [
+    "audio"
+   ],
+   "settings": {
+    "source": {
+     "name": "opus",
+     "bitrate": 64000
+    },
+    "fec": {
+     "name": "ldpc5g",
+     "k": 1024,
+     "rate": 0.3333333333333333,
+     "iterations": 20
+    },
+    "repetitions": 1,
+    "framing": "whole",
+    "modulation": "64qam"
+   },
+   "upstream_reference": "https://nvlabs.github.io/sionna/phy/index.html"
+  },
+  {
+   "id": "audio-opus-ldpc5g-5c03b2c58d",
+   "family": "ldpc5g",
+   "role": "baseline",
+   "factory": "sembench.baseline:Factory",
+   "modalities": [
+    "audio"
+   ],
+   "settings": {
+    "source": {
+     "name": "opus",
+     "bitrate": 64000
+    },
+    "fec": {
+     "name": "ldpc5g",
+     "k": 1024,
+     "rate": 0.3333333333333333,
+     "iterations": 20
+    },
+    "repetitions": 1,
+    "framing": "whole",
+    "modulation": "256qam"
+   },
+   "upstream_reference": "https://nvlabs.github.io/sionna/phy/index.html"
+  },
+  {
+   "id": "audio-opus-ldpc5g-d14ae546ae",
+   "family": "ldpc5g",
+   "role": "baseline",
+   "factory": "sembench.baseline:Factory",
+   "modalities": [
+    "audio"
+   ],
+   "settings": {
+    "source": {
+     "name": "opus",
+     "bitrate": 64000
+    },
+    "fec": {
+     "name": "ldpc5g",
+     "k": 1024,
+     "rate": 0.5,
+     "iterations": 20
+    },
+    "repetitions": 1,
+    "framing": "whole"
+   },
+   "upstream_reference": "https://nvlabs.github.io/sionna/phy/index.html"
+  },
+  {
+   "id": "audio-opus-ldpc5g-79e224355d",
+   "family": "ldpc5g",
+   "role": "baseline",
+   "factory": "sembench.baseline:Factory",
+   "modalities": [
+    "audio"
+   ],
+   "settings": {
+    "source": {
+     "name": "opus",
+     "bitrate": 64000
+    },
+    "fec": {
+     "name": "ldpc5g",
+     "k": 1024,
+     "rate": 0.5,
+     "iterations": 20
+    },
+    "repetitions": 3,
+    "framing": "whole"
+   },
+   "upstream_reference": "https://nvlabs.github.io/sionna/phy/index.html"
+  },
+  {
+   "id": "audio-opus-ldpc5g-c7e999a453",
+   "family": "ldpc5g",
+   "role": "baseline",
+   "factory": "sembench.baseline:Factory",
+   "modalities": [
+    "audio"
+   ],
+   "settings": {
+    "source": {
+     "name": "opus",
+     "bitrate": 64000
+    },
+    "fec": {
+     "name": "ldpc5g",
+     "k": 1024,
+     "rate": 0.5,
+     "iterations": 20
+    },
+    "repetitions": 1,
+    "framing": "whole",
+    "modulation": "16qam"
+   },
+   "upstream_reference": "https://nvlabs.github.io/sionna/phy/index.html"
+  },
+  {
+   "id": "audio-opus-ldpc5g-e56ccbf4f4",
+   "family": "ldpc5g",
+   "role": "baseline",
+   "factory": "sembench.baseline:Factory",
+   "modalities": [
+    "audio"
+   ],
+   "settings": {
+    "source": {
+     "name": "opus",
+     "bitrate": 64000
+    },
+    "fec": {
+     "name": "ldpc5g",
+     "k": 1024,
+     "rate": 0.5,
+     "iterations": 20
+    },
+    "repetitions": 1,
+    "framing": "whole",
+    "modulation": "64qam"
+   },
+   "upstream_reference": "https://nvlabs.github.io/sionna/phy/index.html"
+  },
+  {
+   "id": "audio-opus-ldpc5g-99456460c9",
+   "family": "ldpc5g",
+   "role": "baseline",
+   "factory": "sembench.baseline:Factory",
+   "modalities": [
+    "audio"
+   ],
+   "settings": {
+    "source": {
+     "name": "opus",
+     "bitrate": 64000
+    },
+    "fec": {
+     "name": "ldpc5g",
+     "k": 1024,
+     "rate": 0.5,
+     "iterations": 20
+    },
+    "repetitions": 1,
+    "framing": "whole",
+    "modulation": "256qam"
+   },
+   "upstream_reference": "https://nvlabs.github.io/sionna/phy/index.html"
+  },
+  {
+   "id": "audio-opus-ldpc5g-4a281436b3",
+   "family": "ldpc5g",
+   "role": "baseline",
+   "factory": "sembench.baseline:Factory",
+   "modalities": [
+    "audio"
+   ],
+   "settings": {
+    "source": {
+     "name": "opus",
+     "bitrate": 64000
+    },
+    "fec": {
+     "name": "ldpc5g",
+     "k": 1024,
+     "rate": 0.75,
+     "iterations": 20
+    },
+    "repetitions": 1,
+    "framing": "whole"
+   },
+   "upstream_reference": "https://nvlabs.github.io/sionna/phy/index.html"
+  },
+  {
+   "id": "audio-opus-ldpc5g-c95d135036",
+   "family": "ldpc5g",
+   "role": "baseline",
+   "factory": "sembench.baseline:Factory",
+   "modalities": [
+    "audio"
+   ],
+   "settings": {
+    "source": {
+     "name": "opus",
+     "bitrate": 64000
+    },
+    "fec": {
+     "name": "ldpc5g",
+     "k": 1024,
+     "rate": 0.75,
+     "iterations": 20
+    },
+    "repetitions": 3,
+    "framing": "whole"
+   },
+   "upstream_reference": "https://nvlabs.github.io/sionna/phy/index.html"
+  },
+  {
+   "id": "audio-opus-ldpc5g-30b49a8b5a",
+   "family": "ldpc5g",
+   "role": "baseline",
+   "factory": "sembench.baseline:Factory",
+   "modalities": [
+    "audio"
+   ],
+   "settings": {
+    "source": {
+     "name": "opus",
+     "bitrate": 64000
+    },
+    "fec": {
+     "name": "ldpc5g",
+     "k": 1024,
+     "rate": 0.75,
+     "iterations": 20
+    },
+    "repetitions": 1,
+    "framing": "whole",
+    "modulation": "16qam"
+   },
+   "upstream_reference": "https://nvlabs.github.io/sionna/phy/index.html"
+  },
+  {
+   "id": "audio-opus-ldpc5g-a081905237",
+   "family": "ldpc5g",
+   "role": "baseline",
+   "factory": "sembench.baseline:Factory",
+   "modalities": [
+    "audio"
+   ],
+   "settings": {
+    "source": {
+     "name": "opus",
+     "bitrate": 64000
+    },
+    "fec": {
+     "name": "ldpc5g",
+     "k": 1024,
+     "rate": 0.75,
+     "iterations": 20
+    },
+    "repetitions": 1,
+    "framing": "whole",
+    "modulation": "64qam"
+   },
+   "upstream_reference": "https://nvlabs.github.io/sionna/phy/index.html"
+  },
+  {
+   "id": "audio-opus-ldpc5g-cc39bf641e",
+   "family": "ldpc5g",
+   "role": "baseline",
+   "factory": "sembench.baseline:Factory",
+   "modalities": [
+    "audio"
+   ],
+   "settings": {
+    "source": {
+     "name": "opus",
+     "bitrate": 64000
+    },
+    "fec": {
+     "name": "ldpc5g",
+     "k": 1024,
+     "rate": 0.75,
+     "iterations": 20
+    },
+    "repetitions": 1,
+    "framing": "whole",
+    "modulation": "256qam"
+   },
+   "upstream_reference": "https://nvlabs.github.io/sionna/phy/index.html"
+  },
+  {
+   "id": "audio-opus-conv-427d325c46",
+   "family": "conv",
+   "role": "baseline",
+   "factory": "sembench.baseline:Factory",
+   "modalities": [
+    "audio"
+   ],
+   "settings": {
+    "source": {
+     "name": "opus",
+     "bitrate": 64000
+    },
+    "fec": {
+     "name": "conv",
+     "k": 1024
+    },
+    "repetitions": 1,
+    "framing": "whole"
+   },
+   "upstream_reference": "https://nvlabs.github.io/sionna/phy/index.html"
+  },
+  {
+   "id": "audio-opus-conv-09ecc8090f",
+   "family": "conv",
+   "role": "baseline",
+   "factory": "sembench.baseline:Factory",
+   "modalities": [
+    "audio"
+   ],
+   "settings": {
+    "source": {
+     "name": "opus",
+     "bitrate": 64000
+    },
+    "fec": {
+     "name": "conv",
+     "k": 1024
+    },
+    "repetitions": 3,
+    "framing": "whole"
+   },
+   "upstream_reference": "https://nvlabs.github.io/sionna/phy/index.html"
+  },
+  {
+   "id": "audio-opus-conv-affdc88788",
+   "family": "conv",
+   "role": "baseline",
+   "factory": "sembench.baseline:Factory",
+   "modalities": [
+    "audio"
+   ],
+   "settings": {
+    "source": {
+     "name": "opus",
+     "bitrate": 64000
+    },
+    "fec": {
+     "name": "conv",
+     "k": 1024
+    },
+    "repetitions": 1,
+    "framing": "whole",
+    "modulation": "16qam"
+   },
+   "upstream_reference": "https://nvlabs.github.io/sionna/phy/index.html"
+  },
+  {
+   "id": "audio-opus-conv-1ee56bea40",
+   "family": "conv",
+   "role": "baseline",
+   "factory": "sembench.baseline:Factory",
+   "modalities": [
+    "audio"
+   ],
+   "settings": {
+    "source": {
+     "name": "opus",
+     "bitrate": 64000
+    },
+    "fec": {
+     "name": "conv",
+     "k": 1024
+    },
+    "repetitions": 1,
+    "framing": "whole",
+    "modulation": "64qam"
+   },
+   "upstream_reference": "https://nvlabs.github.io/sionna/phy/index.html"
+  },
+  {
+   "id": "audio-opus-conv-158baef960",
+   "family": "conv",
+   "role": "baseline",
+   "factory": "sembench.baseline:Factory",
+   "modalities": [
+    "audio"
+   ],
+   "settings": {
+    "source": {
+     "name": "opus",
+     "bitrate": 64000
+    },
+    "fec": {
+     "name": "conv",
+     "k": 1024
+    },
+    "repetitions": 1,
+    "framing": "whole",
+    "modulation": "256qam"
+   },
+   "upstream_reference": "https://nvlabs.github.io/sionna/phy/index.html"
+  },
+  {
+   "id": "semcom-audio-p-1-r0.05-m1-b1",
+   "family": "semcom",
+   "role": "candidate",
+   "factory": "semcom.sembench_adapter:Factory",
+   "modalities": [
+    "audio"
+   ],
+   "settings": {
+    "prior": -1,
+    "phy": {
+     "r": 0.05,
+     "m": 1
+    }
+   },
+   "code_artifacts": [
+    "/home/developer/.t3/projects/semantic-communication-v2/semcom"
+   ]
+  },
+  {
+   "id": "semcom-audio-p-1-r0.0625-m1-b1",
+   "family": "semcom",
+   "role": "candidate",
+   "factory": "semcom.sembench_adapter:Factory",
+   "modalities": [
+    "audio"
+   ],
+   "settings": {
+    "prior": -1,
+    "phy": {
+     "r": 0.0625,
+     "m": 1
+    }
+   },
+   "code_artifacts": [
+    "/home/developer/.t3/projects/semantic-communication-v2/semcom"
+   ]
+  },
+  {
+   "id": "semcom-audio-p-1-r0.0833-m1-b1",
+   "family": "semcom",
+   "role": "candidate",
+   "factory": "semcom.sembench_adapter:Factory",
+   "modalities": [
+    "audio"
+   ],
+   "settings": {
+    "prior": -1,
+    "phy": {
+     "r": 0.0833,
+     "m": 1
+    }
+   },
+   "code_artifacts": [
+    "/home/developer/.t3/projects/semantic-communication-v2/semcom"
+   ]
+  },
+  {
+   "id": "semcom-audio-p-1-r0.1-m1-b1",
+   "family": "semcom",
+   "role": "candidate",
+   "factory": "semcom.sembench_adapter:Factory",
+   "modalities": [
+    "audio"
+   ],
+   "settings": {
+    "prior": -1,
+    "phy": {
+     "r": 0.1,
+     "m": 1
+    }
+   },
+   "code_artifacts": [
+    "/home/developer/.t3/projects/semantic-communication-v2/semcom"
+   ]
+  },
+  {
+   "id": "semcom-audio-p-1-r0.125-m1-b1",
+   "family": "semcom",
+   "role": "candidate",
+   "factory": "semcom.sembench_adapter:Factory",
+   "modalities": [
+    "audio"
+   ],
+   "settings": {
+    "prior": -1,
+    "phy": {
+     "r": 0.125,
+     "m": 1
+    }
+   },
+   "code_artifacts": [
+    "/home/developer/.t3/projects/semantic-communication-v2/semcom"
+   ]
+  },
+  {
+   "id": "semcom-audio-p-1-r0.1667-m1-b1",
+   "family": "semcom",
+   "role": "candidate",
+   "factory": "semcom.sembench_adapter:Factory",
+   "modalities": [
+    "audio"
+   ],
+   "settings": {
+    "prior": -1,
+    "phy": {
+     "r": 0.1667,
+     "m": 1
+    }
+   },
+   "code_artifacts": [
+    "/home/developer/.t3/projects/semantic-communication-v2/semcom"
+   ]
+  },
+  {
+   "id": "semcom-audio-p-1-r0.2-m1-b1",
+   "family": "semcom",
+   "role": "candidate",
+   "factory": "semcom.sembench_adapter:Factory",
+   "modalities": [
+    "audio"
+   ],
+   "settings": {
+    "prior": -1,
+    "phy": {
+     "r": 0.2,
+     "m": 1
+    }
+   },
+   "code_artifacts": [
+    "/home/developer/.t3/projects/semantic-communication-v2/semcom"
+   ]
+  },
+  {
+   "id": "semcom-audio-p-1-r0.25-m1-b1",
+   "family": "semcom",
+   "role": "candidate",
+   "factory": "semcom.sembench_adapter:Factory",
+   "modalities": [
+    "audio"
+   ],
+   "settings": {
+    "prior": -1,
+    "phy": {
+     "r": 0.25,
+     "m": 1
+    }
+   },
+   "code_artifacts": [
+    "/home/developer/.t3/projects/semantic-communication-v2/semcom"
+   ]
+  },
+  {
+   "id": "semcom-audio-p-1-r0.3333-m1-b1",
+   "family": "semcom",
+   "role": "candidate",
+   "factory": "semcom.sembench_adapter:Factory",
+   "modalities": [
+    "audio"
+   ],
+   "settings": {
+    "prior": -1,
+    "phy": {
+     "r": 0.3333,
+     "m": 1
+    }
+   },
+   "code_artifacts": [
+    "/home/developer/.t3/projects/semantic-communication-v2/semcom"
+   ]
+  },
+  {
+   "id": "semcom-audio-p-1-r0.4-m1-b1",
+   "family": "semcom",
+   "role": "candidate",
+   "factory": "semcom.sembench_adapter:Factory",
+   "modalities": [
+    "audio"
+   ],
+   "settings": {
+    "prior": -1,
+    "phy": {
+     "r": 0.4,
+     "m": 1
+    }
+   },
+   "code_artifacts": [
+    "/home/developer/.t3/projects/semantic-communication-v2/semcom"
+   ]
+  },
+  {
+   "id": "semcom-audio-p-1-r0.5-m1-b1",
+   "family": "semcom",
+   "role": "candidate",
+   "factory": "semcom.sembench_adapter:Factory",
+   "modalities": [
+    "audio"
+   ],
+   "settings": {
+    "prior": -1,
+    "phy": {
+     "r": 0.5,
+     "m": 1
+    }
+   },
+   "code_artifacts": [
+    "/home/developer/.t3/projects/semantic-communication-v2/semcom"
+   ]
+  },
+  {
+   "id": "semcom-audio-p-1-r0.6-m1-b1",
+   "family": "semcom",
+   "role": "candidate",
+   "factory": "semcom.sembench_adapter:Factory",
+   "modalities": [
+    "audio"
+   ],
+   "settings": {
+    "prior": -1,
+    "phy": {
+     "r": 0.6,
+     "m": 1
+    }
+   },
+   "code_artifacts": [
+    "/home/developer/.t3/projects/semantic-communication-v2/semcom"
+   ]
+  },
+  {
+   "id": "semcom-audio-p-1-r0.7-m1-b1",
+   "family": "semcom",
+   "role": "candidate",
+   "factory": "semcom.sembench_adapter:Factory",
+   "modalities": [
+    "audio"
+   ],
+   "settings": {
+    "prior": -1,
+    "phy": {
+     "r": 0.7,
+     "m": 1
+    }
+   },
+   "code_artifacts": [
+    "/home/developer/.t3/projects/semantic-communication-v2/semcom"
+   ]
+  },
+  {
+   "id": "semcom-audio-p-1-r0.8-m1-b1",
+   "family": "semcom",
+   "role": "candidate",
+   "factory": "semcom.sembench_adapter:Factory",
+   "modalities": [
+    "audio"
+   ],
+   "settings": {
+    "prior": -1,
+    "phy": {
+     "r": 0.8,
+     "m": 1
+    }
+   },
+   "code_artifacts": [
+    "/home/developer/.t3/projects/semantic-communication-v2/semcom"
+   ]
+  },
+  {
+   "id": "semcom-audio-p-1-r0.4-m4-b1",
+   "family": "semcom",
+   "role": "candidate",
+   "factory": "semcom.sembench_adapter:Factory",
+   "modalities": [
+    "audio"
+   ],
+   "settings": {
+    "prior": -1,
+    "phy": {
+     "r": 0.4,
+     "m": 4
+    }
+   },
+   "code_artifacts": [
+    "/home/developer/.t3/projects/semantic-communication-v2/semcom"
+   ]
+  },
+  {
+   "id": "semcom-audio-p-1-r0.5-m4-b1",
+   "family": "semcom",
+   "role": "candidate",
+   "factory": "semcom.sembench_adapter:Factory",
+   "modalities": [
+    "audio"
+   ],
+   "settings": {
+    "prior": -1,
+    "phy": {
+     "r": 0.5,
+     "m": 4
+    }
+   },
+   "code_artifacts": [
+    "/home/developer/.t3/projects/semantic-communication-v2/semcom"
+   ]
+  },
+  {
+   "id": "semcom-audio-p-1-r0.6-m4-b1",
+   "family": "semcom",
+   "role": "candidate",
+   "factory": "semcom.sembench_adapter:Factory",
+   "modalities": [
+    "audio"
+   ],
+   "settings": {
+    "prior": -1,
+    "phy": {
+     "r": 0.6,
+     "m": 4
+    }
+   },
+   "code_artifacts": [
+    "/home/developer/.t3/projects/semantic-communication-v2/semcom"
+   ]
+  },
+  {
+   "id": "semcom-audio-p-1-r0.7-m4-b1",
+   "family": "semcom",
+   "role": "candidate",
+   "factory": "semcom.sembench_adapter:Factory",
+   "modalities": [
+    "audio"
+   ],
+   "settings": {
+    "prior": -1,
+    "phy": {
+     "r": 0.7,
+     "m": 4
+    }
+   },
+   "code_artifacts": [
+    "/home/developer/.t3/projects/semantic-communication-v2/semcom"
+   ]
+  },
+  {
+   "id": "semcom-audio-p-1-r0.8-m4-b1",
+   "family": "semcom",
+   "role": "candidate",
+   "factory": "semcom.sembench_adapter:Factory",
+   "modalities": [
+    "audio"
+   ],
+   "settings": {
+    "prior": -1,
+    "phy": {
+     "r": 0.8,
+     "m": 4
+    }
+   },
+   "code_artifacts": [
+    "/home/developer/.t3/projects/semantic-communication-v2/semcom"
+   ]
+  },
+  {
+   "id": "semcom-audio-p-1-r0.9-m4-b1",
+   "family": "semcom",
+   "role": "candidate",
+   "factory": "semcom.sembench_adapter:Factory",
+   "modalities": [
+    "audio"
+   ],
+   "settings": {
+    "prior": -1,
+    "phy": {
+     "r": 0.9,
+     "m": 4
+    }
+   },
+   "code_artifacts": [
+    "/home/developer/.t3/projects/semantic-communication-v2/semcom"
+   ]
+  },
+  {
+   "id": "semcom-audio-p-1-r0.6-m6-b1",
+   "family": "semcom",
+   "role": "candidate",
+   "factory": "semcom.sembench_adapter:Factory",
+   "modalities": [
+    "audio"
+   ],
+   "settings": {
+    "prior": -1,
+    "phy": {
+     "r": 0.6,
+     "m": 6
+    }
+   },
+   "code_artifacts": [
+    "/home/developer/.t3/projects/semantic-communication-v2/semcom"
+   ]
+  },
+  {
+   "id": "semcom-audio-p-1-r0.7-m6-b1",
+   "family": "semcom",
+   "role": "candidate",
+   "factory": "semcom.sembench_adapter:Factory",
+   "modalities": [
+    "audio"
+   ],
+   "settings": {
+    "prior": -1,
+    "phy": {
+     "r": 0.7,
+     "m": 6
+    }
+   },
+   "code_artifacts": [
+    "/home/developer/.t3/projects/semantic-communication-v2/semcom"
+   ]
+  },
+  {
+   "id": "semcom-audio-p-1-r0.8-m6-b1",
+   "family": "semcom",
+   "role": "candidate",
+   "factory": "semcom.sembench_adapter:Factory",
+   "modalities": [
+    "audio"
+   ],
+   "settings": {
+    "prior": -1,
+    "phy": {
+     "r": 0.8,
+     "m": 6
+    }
+   },
+   "code_artifacts": [
+    "/home/developer/.t3/projects/semantic-communication-v2/semcom"
+   ]
+  },
+  {
+   "id": "semcom-audio-p-1-r0.9-m6-b1",
+   "family": "semcom",
+   "role": "candidate",
+   "factory": "semcom.sembench_adapter:Factory",
+   "modalities": [
+    "audio"
+   ],
+   "settings": {
+    "prior": -1,
+    "phy": {
+     "r": 0.9,
+     "m": 6
+    }
+   },
+   "code_artifacts": [
+    "/home/developer/.t3/projects/semantic-communication-v2/semcom"
+   ]
+  },
+  {
+   "id": "semcom-audio-p-1-r0.7-m8-b1",
+   "family": "semcom",
+   "role": "candidate",
+   "factory": "semcom.sembench_adapter:Factory",
+   "modalities": [
+    "audio"
+   ],
+   "settings": {
+    "prior": -1,
+    "phy": {
+     "r": 0.7,
+     "m": 8
+    }
+   },
+   "code_artifacts": [
+    "/home/developer/.t3/projects/semantic-communication-v2/semcom"
+   ]
+  },
+  {
+   "id": "semcom-audio-p-1-r0.8-m8-b1",
+   "family": "semcom",
+   "role": "candidate",
+   "factory": "semcom.sembench_adapter:Factory",
+   "modalities": [
+    "audio"
+   ],
+   "settings": {
+    "prior": -1,
+    "phy": {
+     "r": 0.8,
+     "m": 8
+    }
+   },
+   "code_artifacts": [
+    "/home/developer/.t3/projects/semantic-communication-v2/semcom"
+   ]
+  },
+  {
+   "id": "semcom-audio-p-1-r0.9-m8-b1",
+   "family": "semcom",
+   "role": "candidate",
+   "factory": "semcom.sembench_adapter:Factory",
+   "modalities": [
+    "audio"
+   ],
+   "settings": {
+    "prior": -1,
+    "phy": {
+     "r": 0.9,
+     "m": 8
+    }
+   },
+   "code_artifacts": [
+    "/home/developer/.t3/projects/semantic-communication-v2/semcom"
+   ]
+  },
+  {
+   "id": "semcom-audio-p-1-r0.125-m1-b2",
+   "family": "semcom",
+   "role": "candidate",
+   "factory": "semcom.sembench_adapter:Factory",
+   "modalities": [
+    "audio"
+   ],
+   "settings": {
+    "prior": -1,
+    "phy": {
+     "r": 0.125,
+     "m": 1,
+     "b": 2
+    }
+   },
+   "code_artifacts": [
+    "/home/developer/.t3/projects/semantic-communication-v2/semcom"
+   ]
+  },
+  {
+   "id": "semcom-audio-p-1-r0.25-m1-b2",
+   "family": "semcom",
+   "role": "candidate",
+   "factory": "semcom.sembench_adapter:Factory",
+   "modalities": [
+    "audio"
+   ],
+   "settings": {
+    "prior": -1,
+    "phy": {
+     "r": 0.25,
+     "m": 1,
+     "b": 2
+    }
+   },
+   "code_artifacts": [
+    "/home/developer/.t3/projects/semantic-communication-v2/semcom"
+   ]
+  },
+  {
+   "id": "semcom-audio-p-1-r0.3333-m1-b2",
+   "family": "semcom",
+   "role": "candidate",
+   "factory": "semcom.sembench_adapter:Factory",
+   "modalities": [
+    "audio"
+   ],
+   "settings": {
+    "prior": -1,
+    "phy": {
+     "r": 0.3333,
+     "m": 1,
+     "b": 2
+    }
+   },
+   "code_artifacts": [
+    "/home/developer/.t3/projects/semantic-communication-v2/semcom"
+   ]
+  },
+  {
+   "id": "semcom-audio-p-1-r0.5-m1-b2",
+   "family": "semcom",
+   "role": "candidate",
+   "factory": "semcom.sembench_adapter:Factory",
+   "modalities": [
+    "audio"
+   ],
+   "settings": {
+    "prior": -1,
+    "phy": {
+     "r": 0.5,
+     "m": 1,
+     "b": 2
+    }
+   },
+   "code_artifacts": [
+    "/home/developer/.t3/projects/semantic-communication-v2/semcom"
+   ]
+  },
+  {
+   "id": "semcom-audio-p-1-r0.125-m1-b4",
+   "family": "semcom",
+   "role": "candidate",
+   "factory": "semcom.sembench_adapter:Factory",
+   "modalities": [
+    "audio"
+   ],
+   "settings": {
+    "prior": -1,
+    "phy": {
+     "r": 0.125,
+     "m": 1,
+     "b": 4
+    }
+   },
+   "code_artifacts": [
+    "/home/developer/.t3/projects/semantic-communication-v2/semcom"
+   ]
+  },
+  {
+   "id": "semcom-audio-p-1-r0.25-m1-b4",
+   "family": "semcom",
+   "role": "candidate",
+   "factory": "semcom.sembench_adapter:Factory",
+   "modalities": [
+    "audio"
+   ],
+   "settings": {
+    "prior": -1,
+    "phy": {
+     "r": 0.25,
+     "m": 1,
+     "b": 4
+    }
+   },
+   "code_artifacts": [
+    "/home/developer/.t3/projects/semantic-communication-v2/semcom"
+   ]
+  },
+  {
+   "id": "semcom-audio-p-1-r0.3333-m1-b4",
+   "family": "semcom",
+   "role": "candidate",
+   "factory": "semcom.sembench_adapter:Factory",
+   "modalities": [
+    "audio"
+   ],
+   "settings": {
+    "prior": -1,
+    "phy": {
+     "r": 0.3333,
+     "m": 1,
+     "b": 4
+    }
+   },
+   "code_artifacts": [
+    "/home/developer/.t3/projects/semantic-communication-v2/semcom"
+   ]
+  },
+  {
+   "id": "semcom-audio-p-1-r0.5-m1-b4",
+   "family": "semcom",
+   "role": "candidate",
+   "factory": "semcom.sembench_adapter:Factory",
+   "modalities": [
+    "audio"
+   ],
+   "settings": {
+    "prior": -1,
+    "phy": {
+     "r": 0.5,
+     "m": 1,
+     "b": 4
+    }
+   },
+   "code_artifacts": [
+    "/home/developer/.t3/projects/semantic-communication-v2/semcom"
+   ]
+  }
+ ],
+ "calibration_seeds": [
+  101
+ ],
+ "test_seeds": [
+  201
+ ],
+ "budgets": [
+  1000000000.0
+ ],
+ "session_lengths": [
+  1,
+  100,
+  10000
+ ],
+ "symbol_rate": 1000000.0,
+ "transport": {
+  "max_attempts": 1,
+  "rtt_ms": 20,
+  "feedback_coded_bits": 192
+ },
+ "mixed_weights": {
+  "structured": 0.25,
+  "text": 0.25,
+  "image": 0.25,
+  "audio": 0.25
+ },
+ "profile_timeout_seconds": 86400,
+ "claims": {
+  "target_success": 0.99,
+  "primary": "robustness",
+  "max_size_increase": 0.0,
+  "alpha": 0.05,
+  "min_groups": 200,
+  "noninferiority_margin": 0.02,
+  "min_saving": 0.01,
+  "bootstrap_replicates": 20000,
+  "required_families": [
+   "rs",
+   "ldpc5g",
+   "conv"
+  ],
+  "require_learned_baselines": []
+ },
+ "baseline_review_reference": null,
+ "independent_test_custody_reference": null,
+ "population_definition": "Short spoken English commands, 16 kHz (TensorFlow mini speech commands), one clip per speaker"
+}

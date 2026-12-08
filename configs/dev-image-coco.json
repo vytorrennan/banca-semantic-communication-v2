@@ -1,0 +1,1904 @@
+{
+ "schema": 1,
+ "campaign": "semcom-official-image-2",
+ "description": "DEVELOPMENT SHORTLIST of configs/official-image-coco.json (same campaign, channels, seeds, contracts): targeted jpeg/webp/avif/jxl x {rs parity 64, conv k1024, ldpc5g k1024 rates 1/3, 1/2, 3/4} x {bpsk, 16qam}, plus all 35 candidate profiles. Calibration uses the full declared grid. semcom image protocol on COCO val2017 at half scale. Data: sembench fetch coco --limit 5000 --scale 0.5; sembench split --used-groups docs/image-coco/used_groups.txt --one-per-group --fractions 0.70,0.06,0.04,0.20 --seed 6151 (train 3500 / calibration 301 / development 199 / final 1000 images). Competitor sources: only the contract-targeted jpeg, webp, avif and jxl (evaluator 532007a), each across the full FEC and modulation grid. Decided 2026-11-14, before development and calibration, from a timing probe on 8 training images (docs/image-coco/PROBE.md): (1) fixed quality settings cannot meet the PSNR 30 dB / SSIM 0.95 contract on 99% of images; (2) lossless profiles (png, lossless webp, jxl distance 0) are 1.5 to 5 times larger than the targeted ones and would never be the cheapest at target; (3) targeted webp and jxl already fall back to lossless when an image needs it; (4) the large profiles would loosen the 'not bigger' limit when a competitor family misses the target. The candidate also targets the contract per image. deadline_ms stays 30000. Development runs on a shortlist of these competitors; calibration runs the full declared grid. Calibration and every final shard run on the same Colab machine type; lscpu is recorded on each VM.",
+ "contracts": {
+  "structured": {
+   "objective": "fidelity",
+   "absolute_tolerances": {},
+   "deadline_ms": 30000,
+   "require_accepted": true
+  },
+  "text": {
+   "objective": "fidelity",
+   "max_cer": 0,
+   "deadline_ms": 30000,
+   "require_accepted": true
+  },
+  "image": {
+   "objective": "fidelity",
+   "lossless": false,
+   "min_psnr_db": 30,
+   "min_ssim": 0.95,
+   "deadline_ms": 300000,
+   "require_accepted": true
+  },
+  "audio": {
+   "objective": "fidelity",
+   "lossless": false,
+   "min_snr_db": 20,
+   "deadline_ms": 30000,
+   "require_accepted": true
+  }
+ },
+ "channels": [
+  {
+   "id": "clean",
+   "name": "clean"
+  },
+  {
+   "id": "bsc-0.005",
+   "name": "bsc",
+   "p": 0.005
+  },
+  {
+   "id": "bsc-0.02",
+   "name": "bsc",
+   "p": 0.02
+  },
+  {
+   "id": "bsc-0.05",
+   "name": "bsc",
+   "p": 0.05
+  },
+  {
+   "id": "bsc-0.1",
+   "name": "bsc",
+   "p": 0.1
+  },
+  {
+   "id": "awgn-16",
+   "name": "awgn",
+   "esn0_db": 16
+  },
+  {
+   "id": "awgn-12",
+   "name": "awgn",
+   "esn0_db": 12
+  },
+  {
+   "id": "awgn-8",
+   "name": "awgn",
+   "esn0_db": 8
+  },
+  {
+   "id": "awgn-4",
+   "name": "awgn",
+   "esn0_db": 4
+  },
+  {
+   "id": "awgn-0",
+   "name": "awgn",
+   "esn0_db": 0
+  },
+  {
+   "id": "awgn-m3",
+   "name": "awgn",
+   "esn0_db": -3
+  },
+  {
+   "id": "awgn-m6",
+   "name": "awgn",
+   "esn0_db": -6
+  },
+  {
+   "id": "burst",
+   "name": "burst",
+   "enter": 0.01,
+   "leave": 0.1,
+   "p_bad": 0.4,
+   "p_good": 0.001
+  },
+  {
+   "id": "packet-loss",
+   "name": "awgn",
+   "esn0_db": 8,
+   "packet_loss": 0.02
+  },
+  {
+   "id": "packet-loss-10",
+   "name": "awgn",
+   "esn0_db": 8,
+   "packet_loss": 0.1
+  },
+  {
+   "id": "fading",
+   "name": "rayleigh",
+   "esn0_db": 8,
+   "pilots": 32
+  },
+  {
+   "id": "fading-16",
+   "name": "rayleigh",
+   "esn0_db": 16,
+   "pilots": 32
+  },
+  {
+   "id": "cellular-20",
+   "link": "cellular",
+   "esn0_db": 20
+  },
+  {
+   "id": "cellular-15",
+   "link": "cellular",
+   "esn0_db": 15
+  },
+  {
+   "id": "cellular-10",
+   "link": "cellular",
+   "esn0_db": 10
+  },
+  {
+   "id": "cellular-5",
+   "link": "cellular",
+   "esn0_db": 5
+  },
+  {
+   "id": "cellular-0",
+   "link": "cellular",
+   "esn0_db": 0
+  },
+  {
+   "id": "cellular-fast-20",
+   "link": "cellular",
+   "esn0_db": 20,
+   "speed_mps": 33.3
+  },
+  {
+   "id": "cellular-fast-10",
+   "link": "cellular",
+   "esn0_db": 10,
+   "speed_mps": 33.3
+  },
+  {
+   "id": "wifi-25",
+   "link": "wifi",
+   "esn0_db": 25
+  },
+  {
+   "id": "wifi-20",
+   "link": "wifi",
+   "esn0_db": 20
+  },
+  {
+   "id": "wifi-15",
+   "link": "wifi",
+   "esn0_db": 15
+  },
+  {
+   "id": "wifi-10",
+   "link": "wifi",
+   "esn0_db": 10
+  },
+  {
+   "id": "wifi-5",
+   "link": "wifi",
+   "esn0_db": 5
+  },
+  {
+   "id": "iot-20",
+   "link": "iot",
+   "esn0_db": 20
+  },
+  {
+   "id": "iot-10",
+   "link": "iot",
+   "esn0_db": 10
+  },
+  {
+   "id": "iot-5",
+   "link": "iot",
+   "esn0_db": 5
+  },
+  {
+   "id": "iot-0",
+   "link": "iot",
+   "esn0_db": 0
+  },
+  {
+   "id": "iot-m5",
+   "link": "iot",
+   "esn0_db": -5
+  },
+  {
+   "id": "iot-m10",
+   "link": "iot",
+   "esn0_db": -10
+  }
+ ],
+ "profiles": [
+  {
+   "id": "image-jpeg-rs-2a1fb32d67",
+   "family": "rs",
+   "role": "baseline",
+   "factory": "sembench.baseline:Factory",
+   "modalities": [
+    "image"
+   ],
+   "settings": {
+    "source": {
+     "name": "jpeg",
+     "target": "contract"
+    },
+    "fec": {
+     "name": "rs",
+     "parity": 64
+    },
+    "repetitions": 1,
+    "framing": "whole"
+   },
+   "upstream_reference": "https://nvlabs.github.io/sionna/phy/index.html"
+  },
+  {
+   "id": "image-jpeg-rs-3f67d456e8",
+   "family": "rs",
+   "role": "baseline",
+   "factory": "sembench.baseline:Factory",
+   "modalities": [
+    "image"
+   ],
+   "settings": {
+    "source": {
+     "name": "jpeg",
+     "target": "contract"
+    },
+    "fec": {
+     "name": "rs",
+     "parity": 64
+    },
+    "repetitions": 1,
+    "framing": "whole",
+    "modulation": "16qam"
+   },
+   "upstream_reference": "https://nvlabs.github.io/sionna/phy/index.html"
+  },
+  {
+   "id": "image-jpeg-ldpc5g-470677d7a5",
+   "family": "ldpc5g",
+   "role": "baseline",
+   "factory": "sembench.baseline:Factory",
+   "modalities": [
+    "image"
+   ],
+   "settings": {
+    "source": {
+     "name": "jpeg",
+     "target": "contract"
+    },
+    "fec": {
+     "name": "ldpc5g",
+     "k": 1024,
+     "rate": 0.3333333333333333,
+     "iterations": 50
+    },
+    "repetitions": 1,
+    "framing": "whole"
+   },
+   "upstream_reference": "https://nvlabs.github.io/sionna/phy/index.html"
+  },
+  {
+   "id": "image-jpeg-ldpc5g-215ea890ce",
+   "family": "ldpc5g",
+   "role": "baseline",
+   "factory": "sembench.baseline:Factory",
+   "modalities": [
+    "image"
+   ],
+   "settings": {
+    "source": {
+     "name": "jpeg",
+     "target": "contract"
+    },
+    "fec": {
+     "name": "ldpc5g",
+     "k": 1024,
+     "rate": 0.3333333333333333,
+     "iterations": 50
+    },
+    "repetitions": 1,
+    "framing": "whole",
+    "modulation": "16qam"
+   },
+   "upstream_reference": "https://nvlabs.github.io/sionna/phy/index.html"
+  },
+  {
+   "id": "image-jpeg-ldpc5g-68bccbb1ea",
+   "family": "ldpc5g",
+   "role": "baseline",
+   "factory": "sembench.baseline:Factory",
+   "modalities": [
+    "image"
+   ],
+   "settings": {
+    "source": {
+     "name": "jpeg",
+     "target": "contract"
+    },
+    "fec": {
+     "name": "ldpc5g",
+     "k": 1024,
+     "rate": 0.5,
+     "iterations": 50
+    },
+    "repetitions": 1,
+    "framing": "whole"
+   },
+   "upstream_reference": "https://nvlabs.github.io/sionna/phy/index.html"
+  },
+  {
+   "id": "image-jpeg-ldpc5g-acfcdfb79b",
+   "family": "ldpc5g",
+   "role": "baseline",
+   "factory": "sembench.baseline:Factory",
+   "modalities": [
+    "image"
+   ],
+   "settings": {
+    "source": {
+     "name": "jpeg",
+     "target": "contract"
+    },
+    "fec": {
+     "name": "ldpc5g",
+     "k": 1024,
+     "rate": 0.5,
+     "iterations": 50
+    },
+    "repetitions": 1,
+    "framing": "whole",
+    "modulation": "16qam"
+   },
+   "upstream_reference": "https://nvlabs.github.io/sionna/phy/index.html"
+  },
+  {
+   "id": "image-jpeg-ldpc5g-e0306a25ad",
+   "family": "ldpc5g",
+   "role": "baseline",
+   "factory": "sembench.baseline:Factory",
+   "modalities": [
+    "image"
+   ],
+   "settings": {
+    "source": {
+     "name": "jpeg",
+     "target": "contract"
+    },
+    "fec": {
+     "name": "ldpc5g",
+     "k": 1024,
+     "rate": 0.75,
+     "iterations": 50
+    },
+    "repetitions": 1,
+    "framing": "whole"
+   },
+   "upstream_reference": "https://nvlabs.github.io/sionna/phy/index.html"
+  },
+  {
+   "id": "image-jpeg-ldpc5g-562b5f7fbd",
+   "family": "ldpc5g",
+   "role": "baseline",
+   "factory": "sembench.baseline:Factory",
+   "modalities": [
+    "image"
+   ],
+   "settings": {
+    "source": {
+     "name": "jpeg",
+     "target": "contract"
+    },
+    "fec": {
+     "name": "ldpc5g",
+     "k": 1024,
+     "rate": 0.75,
+     "iterations": 50
+    },
+    "repetitions": 1,
+    "framing": "whole",
+    "modulation": "16qam"
+   },
+   "upstream_reference": "https://nvlabs.github.io/sionna/phy/index.html"
+  },
+  {
+   "id": "image-jpeg-conv-e1312ac5a0",
+   "family": "conv",
+   "role": "baseline",
+   "factory": "sembench.baseline:Factory",
+   "modalities": [
+    "image"
+   ],
+   "settings": {
+    "source": {
+     "name": "jpeg",
+     "target": "contract"
+    },
+    "fec": {
+     "name": "conv",
+     "k": 1024
+    },
+    "repetitions": 1,
+    "framing": "whole"
+   },
+   "upstream_reference": "https://nvlabs.github.io/sionna/phy/index.html"
+  },
+  {
+   "id": "image-jpeg-conv-acc5654793",
+   "family": "conv",
+   "role": "baseline",
+   "factory": "sembench.baseline:Factory",
+   "modalities": [
+    "image"
+   ],
+   "settings": {
+    "source": {
+     "name": "jpeg",
+     "target": "contract"
+    },
+    "fec": {
+     "name": "conv",
+     "k": 1024
+    },
+    "repetitions": 1,
+    "framing": "whole",
+    "modulation": "16qam"
+   },
+   "upstream_reference": "https://nvlabs.github.io/sionna/phy/index.html"
+  },
+  {
+   "id": "image-webp-rs-0f2fdd146d",
+   "family": "rs",
+   "role": "baseline",
+   "factory": "sembench.baseline:Factory",
+   "modalities": [
+    "image"
+   ],
+   "settings": {
+    "source": {
+     "name": "webp",
+     "target": "contract"
+    },
+    "fec": {
+     "name": "rs",
+     "parity": 64
+    },
+    "repetitions": 1,
+    "framing": "whole"
+   },
+   "upstream_reference": "https://nvlabs.github.io/sionna/phy/index.html"
+  },
+  {
+   "id": "image-webp-rs-f684f11c6a",
+   "family": "rs",
+   "role": "baseline",
+   "factory": "sembench.baseline:Factory",
+   "modalities": [
+    "image"
+   ],
+   "settings": {
+    "source": {
+     "name": "webp",
+     "target": "contract"
+    },
+    "fec": {
+     "name": "rs",
+     "parity": 64
+    },
+    "repetitions": 1,
+    "framing": "whole",
+    "modulation": "16qam"
+   },
+   "upstream_reference": "https://nvlabs.github.io/sionna/phy/index.html"
+  },
+  {
+   "id": "image-webp-ldpc5g-d71ca2a591",
+   "family": "ldpc5g",
+   "role": "baseline",
+   "factory": "sembench.baseline:Factory",
+   "modalities": [
+    "image"
+   ],
+   "settings": {
+    "source": {
+     "name": "webp",
+     "target": "contract"
+    },
+    "fec": {
+     "name": "ldpc5g",
+     "k": 1024,
+     "rate": 0.3333333333333333,
+     "iterations": 50
+    },
+    "repetitions": 1,
+    "framing": "whole"
+   },
+   "upstream_reference": "https://nvlabs.github.io/sionna/phy/index.html"
+  },
+  {
+   "id": "image-webp-ldpc5g-b07957c4aa",
+   "family": "ldpc5g",
+   "role": "baseline",
+   "factory": "sembench.baseline:Factory",
+   "modalities": [
+    "image"
+   ],
+   "settings": {
+    "source": {
+     "name": "webp",
+     "target": "contract"
+    },
+    "fec": {
+     "name": "ldpc5g",
+     "k": 1024,
+     "rate": 0.3333333333333333,
+     "iterations": 50
+    },
+    "repetitions": 1,
+    "framing": "whole",
+    "modulation": "16qam"
+   },
+   "upstream_reference": "https://nvlabs.github.io/sionna/phy/index.html"
+  },
+  {
+   "id": "image-webp-ldpc5g-35a5fe2e4d",
+   "family": "ldpc5g",
+   "role": "baseline",
+   "factory": "sembench.baseline:Factory",
+   "modalities": [
+    "image"
+   ],
+   "settings": {
+    "source": {
+     "name": "webp",
+     "target": "contract"
+    },
+    "fec": {
+     "name": "ldpc5g",
+     "k": 1024,
+     "rate": 0.5,
+     "iterations": 50
+    },
+    "repetitions": 1,
+    "framing": "whole"
+   },
+   "upstream_reference": "https://nvlabs.github.io/sionna/phy/index.html"
+  },
+  {
+   "id": "image-webp-ldpc5g-2c2bebf537",
+   "family": "ldpc5g",
+   "role": "baseline",
+   "factory": "sembench.baseline:Factory",
+   "modalities": [
+    "image"
+   ],
+   "settings": {
+    "source": {
+     "name": "webp",
+     "target": "contract"
+    },
+    "fec": {
+     "name": "ldpc5g",
+     "k": 1024,
+     "rate": 0.5,
+     "iterations": 50
+    },
+    "repetitions": 1,
+    "framing": "whole",
+    "modulation": "16qam"
+   },
+   "upstream_reference": "https://nvlabs.github.io/sionna/phy/index.html"
+  },
+  {
+   "id": "image-webp-ldpc5g-1b58f681d1",
+   "family": "ldpc5g",
+   "role": "baseline",
+   "factory": "sembench.baseline:Factory",
+   "modalities": [
+    "image"
+   ],
+   "settings": {
+    "source": {
+     "name": "webp",
+     "target": "contract"
+    },
+    "fec": {
+     "name": "ldpc5g",
+     "k": 1024,
+     "rate": 0.75,
+     "iterations": 50
+    },
+    "repetitions": 1,
+    "framing": "whole"
+   },
+   "upstream_reference": "https://nvlabs.github.io/sionna/phy/index.html"
+  },
+  {
+   "id": "image-webp-ldpc5g-d767c031d7",
+   "family": "ldpc5g",
+   "role": "baseline",
+   "factory": "sembench.baseline:Factory",
+   "modalities": [
+    "image"
+   ],
+   "settings": {
+    "source": {
+     "name": "webp",
+     "target": "contract"
+    },
+    "fec": {
+     "name": "ldpc5g",
+     "k": 1024,
+     "rate": 0.75,
+     "iterations": 50
+    },
+    "repetitions": 1,
+    "framing": "whole",
+    "modulation": "16qam"
+   },
+   "upstream_reference": "https://nvlabs.github.io/sionna/phy/index.html"
+  },
+  {
+   "id": "image-webp-conv-89833ca359",
+   "family": "conv",
+   "role": "baseline",
+   "factory": "sembench.baseline:Factory",
+   "modalities": [
+    "image"
+   ],
+   "settings": {
+    "source": {
+     "name": "webp",
+     "target": "contract"
+    },
+    "fec": {
+     "name": "conv",
+     "k": 1024
+    },
+    "repetitions": 1,
+    "framing": "whole"
+   },
+   "upstream_reference": "https://nvlabs.github.io/sionna/phy/index.html"
+  },
+  {
+   "id": "image-webp-conv-1e066ca9cb",
+   "family": "conv",
+   "role": "baseline",
+   "factory": "sembench.baseline:Factory",
+   "modalities": [
+    "image"
+   ],
+   "settings": {
+    "source": {
+     "name": "webp",
+     "target": "contract"
+    },
+    "fec": {
+     "name": "conv",
+     "k": 1024
+    },
+    "repetitions": 1,
+    "framing": "whole",
+    "modulation": "16qam"
+   },
+   "upstream_reference": "https://nvlabs.github.io/sionna/phy/index.html"
+  },
+  {
+   "id": "image-avif-rs-500da8408b",
+   "family": "rs",
+   "role": "baseline",
+   "factory": "sembench.baseline:Factory",
+   "modalities": [
+    "image"
+   ],
+   "settings": {
+    "source": {
+     "name": "avif",
+     "target": "contract"
+    },
+    "fec": {
+     "name": "rs",
+     "parity": 64
+    },
+    "repetitions": 1,
+    "framing": "whole"
+   },
+   "upstream_reference": "https://nvlabs.github.io/sionna/phy/index.html"
+  },
+  {
+   "id": "image-avif-rs-34e6487f7f",
+   "family": "rs",
+   "role": "baseline",
+   "factory": "sembench.baseline:Factory",
+   "modalities": [
+    "image"
+   ],
+   "settings": {
+    "source": {
+     "name": "avif",
+     "target": "contract"
+    },
+    "fec": {
+     "name": "rs",
+     "parity": 64
+    },
+    "repetitions": 1,
+    "framing": "whole",
+    "modulation": "16qam"
+   },
+   "upstream_reference": "https://nvlabs.github.io/sionna/phy/index.html"
+  },
+  {
+   "id": "image-avif-ldpc5g-79a467505f",
+   "family": "ldpc5g",
+   "role": "baseline",
+   "factory": "sembench.baseline:Factory",
+   "modalities": [
+    "image"
+   ],
+   "settings": {
+    "source": {
+     "name": "avif",
+     "target": "contract"
+    },
+    "fec": {
+     "name": "ldpc5g",
+     "k": 1024,
+     "rate": 0.3333333333333333,
+     "iterations": 50
+    },
+    "repetitions": 1,
+    "framing": "whole"
+   },
+   "upstream_reference": "https://nvlabs.github.io/sionna/phy/index.html"
+  },
+  {
+   "id": "image-avif-ldpc5g-a7a7b38d73",
+   "family": "ldpc5g",
+   "role": "baseline",
+   "factory": "sembench.baseline:Factory",
+   "modalities": [
+    "image"
+   ],
+   "settings": {
+    "source": {
+     "name": "avif",
+     "target": "contract"
+    },
+    "fec": {
+     "name": "ldpc5g",
+     "k": 1024,
+     "rate": 0.3333333333333333,
+     "iterations": 50
+    },
+    "repetitions": 1,
+    "framing": "whole",
+    "modulation": "16qam"
+   },
+   "upstream_reference": "https://nvlabs.github.io/sionna/phy/index.html"
+  },
+  {
+   "id": "image-avif-ldpc5g-711b27e66e",
+   "family": "ldpc5g",
+   "role": "baseline",
+   "factory": "sembench.baseline:Factory",
+   "modalities": [
+    "image"
+   ],
+   "settings": {
+    "source": {
+     "name": "avif",
+     "target": "contract"
+    },
+    "fec": {
+     "name": "ldpc5g",
+     "k": 1024,
+     "rate": 0.5,
+     "iterations": 50
+    },
+    "repetitions": 1,
+    "framing": "whole"
+   },
+   "upstream_reference": "https://nvlabs.github.io/sionna/phy/index.html"
+  },
+  {
+   "id": "image-avif-ldpc5g-7a447061f3",
+   "family": "ldpc5g",
+   "role": "baseline",
+   "factory": "sembench.baseline:Factory",
+   "modalities": [
+    "image"
+   ],
+   "settings": {
+    "source": {
+     "name": "avif",
+     "target": "contract"
+    },
+    "fec": {
+     "name": "ldpc5g",
+     "k": 1024,
+     "rate": 0.5,
+     "iterations": 50
+    },
+    "repetitions": 1,
+    "framing": "whole",
+    "modulation": "16qam"
+   },
+   "upstream_reference": "https://nvlabs.github.io/sionna/phy/index.html"
+  },
+  {
+   "id": "image-avif-ldpc5g-fabd69bc6d",
+   "family": "ldpc5g",
+   "role": "baseline",
+   "factory": "sembench.baseline:Factory",
+   "modalities": [
+    "image"
+   ],
+   "settings": {
+    "source": {
+     "name": "avif",
+     "target": "contract"
+    },
+    "fec": {
+     "name": "ldpc5g",
+     "k": 1024,
+     "rate": 0.75,
+     "iterations": 50
+    },
+    "repetitions": 1,
+    "framing": "whole"
+   },
+   "upstream_reference": "https://nvlabs.github.io/sionna/phy/index.html"
+  },
+  {
+   "id": "image-avif-ldpc5g-5d6018328e",
+   "family": "ldpc5g",
+   "role": "baseline",
+   "factory": "sembench.baseline:Factory",
+   "modalities": [
+    "image"
+   ],
+   "settings": {
+    "source": {
+     "name": "avif",
+     "target": "contract"
+    },
+    "fec": {
+     "name": "ldpc5g",
+     "k": 1024,
+     "rate": 0.75,
+     "iterations": 50
+    },
+    "repetitions": 1,
+    "framing": "whole",
+    "modulation": "16qam"
+   },
+   "upstream_reference": "https://nvlabs.github.io/sionna/phy/index.html"
+  },
+  {
+   "id": "image-avif-conv-8305f17957",
+   "family": "conv",
+   "role": "baseline",
+   "factory": "sembench.baseline:Factory",
+   "modalities": [
+    "image"
+   ],
+   "settings": {
+    "source": {
+     "name": "avif",
+     "target": "contract"
+    },
+    "fec": {
+     "name": "conv",
+     "k": 1024
+    },
+    "repetitions": 1,
+    "framing": "whole"
+   },
+   "upstream_reference": "https://nvlabs.github.io/sionna/phy/index.html"
+  },
+  {
+   "id": "image-avif-conv-1bd242b718",
+   "family": "conv",
+   "role": "baseline",
+   "factory": "sembench.baseline:Factory",
+   "modalities": [
+    "image"
+   ],
+   "settings": {
+    "source": {
+     "name": "avif",
+     "target": "contract"
+    },
+    "fec": {
+     "name": "conv",
+     "k": 1024
+    },
+    "repetitions": 1,
+    "framing": "whole",
+    "modulation": "16qam"
+   },
+   "upstream_reference": "https://nvlabs.github.io/sionna/phy/index.html"
+  },
+  {
+   "id": "image-jxl-rs-64e5596302",
+   "family": "rs",
+   "role": "baseline",
+   "factory": "sembench.baseline:Factory",
+   "modalities": [
+    "image"
+   ],
+   "settings": {
+    "source": {
+     "name": "jxl",
+     "target": "contract"
+    },
+    "fec": {
+     "name": "rs",
+     "parity": 64
+    },
+    "repetitions": 1,
+    "framing": "whole"
+   },
+   "upstream_reference": "https://nvlabs.github.io/sionna/phy/index.html"
+  },
+  {
+   "id": "image-jxl-rs-d4e9a8ca36",
+   "family": "rs",
+   "role": "baseline",
+   "factory": "sembench.baseline:Factory",
+   "modalities": [
+    "image"
+   ],
+   "settings": {
+    "source": {
+     "name": "jxl",
+     "target": "contract"
+    },
+    "fec": {
+     "name": "rs",
+     "parity": 64
+    },
+    "repetitions": 1,
+    "framing": "whole",
+    "modulation": "16qam"
+   },
+   "upstream_reference": "https://nvlabs.github.io/sionna/phy/index.html"
+  },
+  {
+   "id": "image-jxl-ldpc5g-946495e040",
+   "family": "ldpc5g",
+   "role": "baseline",
+   "factory": "sembench.baseline:Factory",
+   "modalities": [
+    "image"
+   ],
+   "settings": {
+    "source": {
+     "name": "jxl",
+     "target": "contract"
+    },
+    "fec": {
+     "name": "ldpc5g",
+     "k": 1024,
+     "rate": 0.3333333333333333,
+     "iterations": 50
+    },
+    "repetitions": 1,
+    "framing": "whole"
+   },
+   "upstream_reference": "https://nvlabs.github.io/sionna/phy/index.html"
+  },
+  {
+   "id": "image-jxl-ldpc5g-7a6ad75838",
+   "family": "ldpc5g",
+   "role": "baseline",
+   "factory": "sembench.baseline:Factory",
+   "modalities": [
+    "image"
+   ],
+   "settings": {
+    "source": {
+     "name": "jxl",
+     "target": "contract"
+    },
+    "fec": {
+     "name": "ldpc5g",
+     "k": 1024,
+     "rate": 0.3333333333333333,
+     "iterations": 50
+    },
+    "repetitions": 1,
+    "framing": "whole",
+    "modulation": "16qam"
+   },
+   "upstream_reference": "https://nvlabs.github.io/sionna/phy/index.html"
+  },
+  {
+   "id": "image-jxl-ldpc5g-0d5c67ad4d",
+   "family": "ldpc5g",
+   "role": "baseline",
+   "factory": "sembench.baseline:Factory",
+   "modalities": [
+    "image"
+   ],
+   "settings": {
+    "source": {
+     "name": "jxl",
+     "target": "contract"
+    },
+    "fec": {
+     "name": "ldpc5g",
+     "k": 1024,
+     "rate": 0.5,
+     "iterations": 50
+    },
+    "repetitions": 1,
+    "framing": "whole"
+   },
+   "upstream_reference": "https://nvlabs.github.io/sionna/phy/index.html"
+  },
+  {
+   "id": "image-jxl-ldpc5g-5c3393ef87",
+   "family": "ldpc5g",
+   "role": "baseline",
+   "factory": "sembench.baseline:Factory",
+   "modalities": [
+    "image"
+   ],
+   "settings": {
+    "source": {
+     "name": "jxl",
+     "target": "contract"
+    },
+    "fec": {
+     "name": "ldpc5g",
+     "k": 1024,
+     "rate": 0.5,
+     "iterations": 50
+    },
+    "repetitions": 1,
+    "framing": "whole",
+    "modulation": "16qam"
+   },
+   "upstream_reference": "https://nvlabs.github.io/sionna/phy/index.html"
+  },
+  {
+   "id": "image-jxl-ldpc5g-808df4c889",
+   "family": "ldpc5g",
+   "role": "baseline",
+   "factory": "sembench.baseline:Factory",
+   "modalities": [
+    "image"
+   ],
+   "settings": {
+    "source": {
+     "name": "jxl",
+     "target": "contract"
+    },
+    "fec": {
+     "name": "ldpc5g",
+     "k": 1024,
+     "rate": 0.75,
+     "iterations": 50
+    },
+    "repetitions": 1,
+    "framing": "whole"
+   },
+   "upstream_reference": "https://nvlabs.github.io/sionna/phy/index.html"
+  },
+  {
+   "id": "image-jxl-ldpc5g-0674233d08",
+   "family": "ldpc5g",
+   "role": "baseline",
+   "factory": "sembench.baseline:Factory",
+   "modalities": [
+    "image"
+   ],
+   "settings": {
+    "source": {
+     "name": "jxl",
+     "target": "contract"
+    },
+    "fec": {
+     "name": "ldpc5g",
+     "k": 1024,
+     "rate": 0.75,
+     "iterations": 50
+    },
+    "repetitions": 1,
+    "framing": "whole",
+    "modulation": "16qam"
+   },
+   "upstream_reference": "https://nvlabs.github.io/sionna/phy/index.html"
+  },
+  {
+   "id": "image-jxl-conv-7c3100f497",
+   "family": "conv",
+   "role": "baseline",
+   "factory": "sembench.baseline:Factory",
+   "modalities": [
+    "image"
+   ],
+   "settings": {
+    "source": {
+     "name": "jxl",
+     "target": "contract"
+    },
+    "fec": {
+     "name": "conv",
+     "k": 1024
+    },
+    "repetitions": 1,
+    "framing": "whole"
+   },
+   "upstream_reference": "https://nvlabs.github.io/sionna/phy/index.html"
+  },
+  {
+   "id": "image-jxl-conv-e9ce6ae51d",
+   "family": "conv",
+   "role": "baseline",
+   "factory": "sembench.baseline:Factory",
+   "modalities": [
+    "image"
+   ],
+   "settings": {
+    "source": {
+     "name": "jxl",
+     "target": "contract"
+    },
+    "fec": {
+     "name": "conv",
+     "k": 1024
+    },
+    "repetitions": 1,
+    "framing": "whole",
+    "modulation": "16qam"
+   },
+   "upstream_reference": "https://nvlabs.github.io/sionna/phy/index.html"
+  },
+  {
+   "id": "semcom-image-p-1-r0.05-m1-b1",
+   "family": "semcom",
+   "role": "candidate",
+   "factory": "semcom.sembench_adapter:Factory",
+   "modalities": [
+    "image"
+   ],
+   "settings": {
+    "prior": -1,
+    "phy": {
+     "r": 0.05,
+     "m": 1
+    }
+   },
+   "code_artifacts": [
+    "/home/developer/.t3/projects/semantic-communication-v2/semcom"
+   ]
+  },
+  {
+   "id": "semcom-image-p-1-r0.0625-m1-b1",
+   "family": "semcom",
+   "role": "candidate",
+   "factory": "semcom.sembench_adapter:Factory",
+   "modalities": [
+    "image"
+   ],
+   "settings": {
+    "prior": -1,
+    "phy": {
+     "r": 0.0625,
+     "m": 1
+    }
+   },
+   "code_artifacts": [
+    "/home/developer/.t3/projects/semantic-communication-v2/semcom"
+   ]
+  },
+  {
+   "id": "semcom-image-p-1-r0.0833-m1-b1",
+   "family": "semcom",
+   "role": "candidate",
+   "factory": "semcom.sembench_adapter:Factory",
+   "modalities": [
+    "image"
+   ],
+   "settings": {
+    "prior": -1,
+    "phy": {
+     "r": 0.0833,
+     "m": 1
+    }
+   },
+   "code_artifacts": [
+    "/home/developer/.t3/projects/semantic-communication-v2/semcom"
+   ]
+  },
+  {
+   "id": "semcom-image-p-1-r0.1-m1-b1",
+   "family": "semcom",
+   "role": "candidate",
+   "factory": "semcom.sembench_adapter:Factory",
+   "modalities": [
+    "image"
+   ],
+   "settings": {
+    "prior": -1,
+    "phy": {
+     "r": 0.1,
+     "m": 1
+    }
+   },
+   "code_artifacts": [
+    "/home/developer/.t3/projects/semantic-communication-v2/semcom"
+   ]
+  },
+  {
+   "id": "semcom-image-p-1-r0.125-m1-b1",
+   "family": "semcom",
+   "role": "candidate",
+   "factory": "semcom.sembench_adapter:Factory",
+   "modalities": [
+    "image"
+   ],
+   "settings": {
+    "prior": -1,
+    "phy": {
+     "r": 0.125,
+     "m": 1
+    }
+   },
+   "code_artifacts": [
+    "/home/developer/.t3/projects/semantic-communication-v2/semcom"
+   ]
+  },
+  {
+   "id": "semcom-image-p-1-r0.1667-m1-b1",
+   "family": "semcom",
+   "role": "candidate",
+   "factory": "semcom.sembench_adapter:Factory",
+   "modalities": [
+    "image"
+   ],
+   "settings": {
+    "prior": -1,
+    "phy": {
+     "r": 0.1667,
+     "m": 1
+    }
+   },
+   "code_artifacts": [
+    "/home/developer/.t3/projects/semantic-communication-v2/semcom"
+   ]
+  },
+  {
+   "id": "semcom-image-p-1-r0.2-m1-b1",
+   "family": "semcom",
+   "role": "candidate",
+   "factory": "semcom.sembench_adapter:Factory",
+   "modalities": [
+    "image"
+   ],
+   "settings": {
+    "prior": -1,
+    "phy": {
+     "r": 0.2,
+     "m": 1
+    }
+   },
+   "code_artifacts": [
+    "/home/developer/.t3/projects/semantic-communication-v2/semcom"
+   ]
+  },
+  {
+   "id": "semcom-image-p-1-r0.25-m1-b1",
+   "family": "semcom",
+   "role": "candidate",
+   "factory": "semcom.sembench_adapter:Factory",
+   "modalities": [
+    "image"
+   ],
+   "settings": {
+    "prior": -1,
+    "phy": {
+     "r": 0.25,
+     "m": 1
+    }
+   },
+   "code_artifacts": [
+    "/home/developer/.t3/projects/semantic-communication-v2/semcom"
+   ]
+  },
+  {
+   "id": "semcom-image-p-1-r0.3333-m1-b1",
+   "family": "semcom",
+   "role": "candidate",
+   "factory": "semcom.sembench_adapter:Factory",
+   "modalities": [
+    "image"
+   ],
+   "settings": {
+    "prior": -1,
+    "phy": {
+     "r": 0.3333,
+     "m": 1
+    }
+   },
+   "code_artifacts": [
+    "/home/developer/.t3/projects/semantic-communication-v2/semcom"
+   ]
+  },
+  {
+   "id": "semcom-image-p-1-r0.4-m1-b1",
+   "family": "semcom",
+   "role": "candidate",
+   "factory": "semcom.sembench_adapter:Factory",
+   "modalities": [
+    "image"
+   ],
+   "settings": {
+    "prior": -1,
+    "phy": {
+     "r": 0.4,
+     "m": 1
+    }
+   },
+   "code_artifacts": [
+    "/home/developer/.t3/projects/semantic-communication-v2/semcom"
+   ]
+  },
+  {
+   "id": "semcom-image-p-1-r0.5-m1-b1",
+   "family": "semcom",
+   "role": "candidate",
+   "factory": "semcom.sembench_adapter:Factory",
+   "modalities": [
+    "image"
+   ],
+   "settings": {
+    "prior": -1,
+    "phy": {
+     "r": 0.5,
+     "m": 1
+    }
+   },
+   "code_artifacts": [
+    "/home/developer/.t3/projects/semantic-communication-v2/semcom"
+   ]
+  },
+  {
+   "id": "semcom-image-p-1-r0.6-m1-b1",
+   "family": "semcom",
+   "role": "candidate",
+   "factory": "semcom.sembench_adapter:Factory",
+   "modalities": [
+    "image"
+   ],
+   "settings": {
+    "prior": -1,
+    "phy": {
+     "r": 0.6,
+     "m": 1
+    }
+   },
+   "code_artifacts": [
+    "/home/developer/.t3/projects/semantic-communication-v2/semcom"
+   ]
+  },
+  {
+   "id": "semcom-image-p-1-r0.7-m1-b1",
+   "family": "semcom",
+   "role": "candidate",
+   "factory": "semcom.sembench_adapter:Factory",
+   "modalities": [
+    "image"
+   ],
+   "settings": {
+    "prior": -1,
+    "phy": {
+     "r": 0.7,
+     "m": 1
+    }
+   },
+   "code_artifacts": [
+    "/home/developer/.t3/projects/semantic-communication-v2/semcom"
+   ]
+  },
+  {
+   "id": "semcom-image-p-1-r0.8-m1-b1",
+   "family": "semcom",
+   "role": "candidate",
+   "factory": "semcom.sembench_adapter:Factory",
+   "modalities": [
+    "image"
+   ],
+   "settings": {
+    "prior": -1,
+    "phy": {
+     "r": 0.8,
+     "m": 1
+    }
+   },
+   "code_artifacts": [
+    "/home/developer/.t3/projects/semantic-communication-v2/semcom"
+   ]
+  },
+  {
+   "id": "semcom-image-p-1-r0.4-m4-b1",
+   "family": "semcom",
+   "role": "candidate",
+   "factory": "semcom.sembench_adapter:Factory",
+   "modalities": [
+    "image"
+   ],
+   "settings": {
+    "prior": -1,
+    "phy": {
+     "r": 0.4,
+     "m": 4
+    }
+   },
+   "code_artifacts": [
+    "/home/developer/.t3/projects/semantic-communication-v2/semcom"
+   ]
+  },
+  {
+   "id": "semcom-image-p-1-r0.5-m4-b1",
+   "family": "semcom",
+   "role": "candidate",
+   "factory": "semcom.sembench_adapter:Factory",
+   "modalities": [
+    "image"
+   ],
+   "settings": {
+    "prior": -1,
+    "phy": {
+     "r": 0.5,
+     "m": 4
+    }
+   },
+   "code_artifacts": [
+    "/home/developer/.t3/projects/semantic-communication-v2/semcom"
+   ]
+  },
+  {
+   "id": "semcom-image-p-1-r0.6-m4-b1",
+   "family": "semcom",
+   "role": "candidate",
+   "factory": "semcom.sembench_adapter:Factory",
+   "modalities": [
+    "image"
+   ],
+   "settings": {
+    "prior": -1,
+    "phy": {
+     "r": 0.6,
+     "m": 4
+    }
+   },
+   "code_artifacts": [
+    "/home/developer/.t3/projects/semantic-communication-v2/semcom"
+   ]
+  },
+  {
+   "id": "semcom-image-p-1-r0.7-m4-b1",
+   "family": "semcom",
+   "role": "candidate",
+   "factory": "semcom.sembench_adapter:Factory",
+   "modalities": [
+    "image"
+   ],
+   "settings": {
+    "prior": -1,
+    "phy": {
+     "r": 0.7,
+     "m": 4
+    }
+   },
+   "code_artifacts": [
+    "/home/developer/.t3/projects/semantic-communication-v2/semcom"
+   ]
+  },
+  {
+   "id": "semcom-image-p-1-r0.8-m4-b1",
+   "family": "semcom",
+   "role": "candidate",
+   "factory": "semcom.sembench_adapter:Factory",
+   "modalities": [
+    "image"
+   ],
+   "settings": {
+    "prior": -1,
+    "phy": {
+     "r": 0.8,
+     "m": 4
+    }
+   },
+   "code_artifacts": [
+    "/home/developer/.t3/projects/semantic-communication-v2/semcom"
+   ]
+  },
+  {
+   "id": "semcom-image-p-1-r0.9-m4-b1",
+   "family": "semcom",
+   "role": "candidate",
+   "factory": "semcom.sembench_adapter:Factory",
+   "modalities": [
+    "image"
+   ],
+   "settings": {
+    "prior": -1,
+    "phy": {
+     "r": 0.9,
+     "m": 4
+    }
+   },
+   "code_artifacts": [
+    "/home/developer/.t3/projects/semantic-communication-v2/semcom"
+   ]
+  },
+  {
+   "id": "semcom-image-p-1-r0.6-m6-b1",
+   "family": "semcom",
+   "role": "candidate",
+   "factory": "semcom.sembench_adapter:Factory",
+   "modalities": [
+    "image"
+   ],
+   "settings": {
+    "prior": -1,
+    "phy": {
+     "r": 0.6,
+     "m": 6
+    }
+   },
+   "code_artifacts": [
+    "/home/developer/.t3/projects/semantic-communication-v2/semcom"
+   ]
+  },
+  {
+   "id": "semcom-image-p-1-r0.7-m6-b1",
+   "family": "semcom",
+   "role": "candidate",
+   "factory": "semcom.sembench_adapter:Factory",
+   "modalities": [
+    "image"
+   ],
+   "settings": {
+    "prior": -1,
+    "phy": {
+     "r": 0.7,
+     "m": 6
+    }
+   },
+   "code_artifacts": [
+    "/home/developer/.t3/projects/semantic-communication-v2/semcom"
+   ]
+  },
+  {
+   "id": "semcom-image-p-1-r0.8-m6-b1",
+   "family": "semcom",
+   "role": "candidate",
+   "factory": "semcom.sembench_adapter:Factory",
+   "modalities": [
+    "image"
+   ],
+   "settings": {
+    "prior": -1,
+    "phy": {
+     "r": 0.8,
+     "m": 6
+    }
+   },
+   "code_artifacts": [
+    "/home/developer/.t3/projects/semantic-communication-v2/semcom"
+   ]
+  },
+  {
+   "id": "semcom-image-p-1-r0.9-m6-b1",
+   "family": "semcom",
+   "role": "candidate",
+   "factory": "semcom.sembench_adapter:Factory",
+   "modalities": [
+    "image"
+   ],
+   "settings": {
+    "prior": -1,
+    "phy": {
+     "r": 0.9,
+     "m": 6
+    }
+   },
+   "code_artifacts": [
+    "/home/developer/.t3/projects/semantic-communication-v2/semcom"
+   ]
+  },
+  {
+   "id": "semcom-image-p-1-r0.7-m8-b1",
+   "family": "semcom",
+   "role": "candidate",
+   "factory": "semcom.sembench_adapter:Factory",
+   "modalities": [
+    "image"
+   ],
+   "settings": {
+    "prior": -1,
+    "phy": {
+     "r": 0.7,
+     "m": 8
+    }
+   },
+   "code_artifacts": [
+    "/home/developer/.t3/projects/semantic-communication-v2/semcom"
+   ]
+  },
+  {
+   "id": "semcom-image-p-1-r0.8-m8-b1",
+   "family": "semcom",
+   "role": "candidate",
+   "factory": "semcom.sembench_adapter:Factory",
+   "modalities": [
+    "image"
+   ],
+   "settings": {
+    "prior": -1,
+    "phy": {
+     "r": 0.8,
+     "m": 8
+    }
+   },
+   "code_artifacts": [
+    "/home/developer/.t3/projects/semantic-communication-v2/semcom"
+   ]
+  },
+  {
+   "id": "semcom-image-p-1-r0.9-m8-b1",
+   "family": "semcom",
+   "role": "candidate",
+   "factory": "semcom.sembench_adapter:Factory",
+   "modalities": [
+    "image"
+   ],
+   "settings": {
+    "prior": -1,
+    "phy": {
+     "r": 0.9,
+     "m": 8
+    }
+   },
+   "code_artifacts": [
+    "/home/developer/.t3/projects/semantic-communication-v2/semcom"
+   ]
+  },
+  {
+   "id": "semcom-image-p-1-r0.125-m1-b2",
+   "family": "semcom",
+   "role": "candidate",
+   "factory": "semcom.sembench_adapter:Factory",
+   "modalities": [
+    "image"
+   ],
+   "settings": {
+    "prior": -1,
+    "phy": {
+     "r": 0.125,
+     "m": 1,
+     "b": 2
+    }
+   },
+   "code_artifacts": [
+    "/home/developer/.t3/projects/semantic-communication-v2/semcom"
+   ]
+  },
+  {
+   "id": "semcom-image-p-1-r0.25-m1-b2",
+   "family": "semcom",
+   "role": "candidate",
+   "factory": "semcom.sembench_adapter:Factory",
+   "modalities": [
+    "image"
+   ],
+   "settings": {
+    "prior": -1,
+    "phy": {
+     "r": 0.25,
+     "m": 1,
+     "b": 2
+    }
+   },
+   "code_artifacts": [
+    "/home/developer/.t3/projects/semantic-communication-v2/semcom"
+   ]
+  },
+  {
+   "id": "semcom-image-p-1-r0.3333-m1-b2",
+   "family": "semcom",
+   "role": "candidate",
+   "factory": "semcom.sembench_adapter:Factory",
+   "modalities": [
+    "image"
+   ],
+   "settings": {
+    "prior": -1,
+    "phy": {
+     "r": 0.3333,
+     "m": 1,
+     "b": 2
+    }
+   },
+   "code_artifacts": [
+    "/home/developer/.t3/projects/semantic-communication-v2/semcom"
+   ]
+  },
+  {
+   "id": "semcom-image-p-1-r0.5-m1-b2",
+   "family": "semcom",
+   "role": "candidate",
+   "factory": "semcom.sembench_adapter:Factory",
+   "modalities": [
+    "image"
+   ],
+   "settings": {
+    "prior": -1,
+    "phy": {
+     "r": 0.5,
+     "m": 1,
+     "b": 2
+    }
+   },
+   "code_artifacts": [
+    "/home/developer/.t3/projects/semantic-communication-v2/semcom"
+   ]
+  },
+  {
+   "id": "semcom-image-p-1-r0.125-m1-b4",
+   "family": "semcom",
+   "role": "candidate",
+   "factory": "semcom.sembench_adapter:Factory",
+   "modalities": [
+    "image"
+   ],
+   "settings": {
+    "prior": -1,
+    "phy": {
+     "r": 0.125,
+     "m": 1,
+     "b": 4
+    }
+   },
+   "code_artifacts": [
+    "/home/developer/.t3/projects/semantic-communication-v2/semcom"
+   ]
+  },
+  {
+   "id": "semcom-image-p-1-r0.25-m1-b4",
+   "family": "semcom",
+   "role": "candidate",
+   "factory": "semcom.sembench_adapter:Factory",
+   "modalities": [
+    "image"
+   ],
+   "settings": {
+    "prior": -1,
+    "phy": {
+     "r": 0.25,
+     "m": 1,
+     "b": 4
+    }
+   },
+   "code_artifacts": [
+    "/home/developer/.t3/projects/semantic-communication-v2/semcom"
+   ]
+  },
+  {
+   "id": "semcom-image-p-1-r0.3333-m1-b4",
+   "family": "semcom",
+   "role": "candidate",
+   "factory": "semcom.sembench_adapter:Factory",
+   "modalities": [
+    "image"
+   ],
+   "settings": {
+    "prior": -1,
+    "phy": {
+     "r": 0.3333,
+     "m": 1,
+     "b": 4
+    }
+   },
+   "code_artifacts": [
+    "/home/developer/.t3/projects/semantic-communication-v2/semcom"
+   ]
+  },
+  {
+   "id": "semcom-image-p-1-r0.5-m1-b4",
+   "family": "semcom",
+   "role": "candidate",
+   "factory": "semcom.sembench_adapter:Factory",
+   "modalities": [
+    "image"
+   ],
+   "settings": {
+    "prior": -1,
+    "phy": {
+     "r": 0.5,
+     "m": 1,
+     "b": 4
+    }
+   },
+   "code_artifacts": [
+    "/home/developer/.t3/projects/semantic-communication-v2/semcom"
+   ]
+  }
+ ],
+ "calibration_seeds": [
+  101
+ ],
+ "test_seeds": [
+  201
+ ],
+ "budgets": [
+  1000000000.0
+ ],
+ "session_lengths": [
+  1,
+  100,
+  10000
+ ],
+ "symbol_rate": 1000000.0,
+ "transport": {
+  "max_attempts": 1,
+  "rtt_ms": 20,
+  "feedback_coded_bits": 192
+ },
+ "mixed_weights": {
+  "structured": 0.25,
+  "text": 0.25,
+  "image": 0.25,
+  "audio": 0.25
+ },
+ "profile_timeout_seconds": 86400,
+ "claims": {
+  "target_success": 0.99,
+  "primary": "robustness",
+  "max_size_increase": 0.0,
+  "alpha": 0.05,
+  "min_groups": 200,
+  "noninferiority_margin": 0.02,
+  "min_saving": 0.01,
+  "bootstrap_replicates": 20000,
+  "required_families": [
+   "rs",
+   "ldpc5g",
+   "conv"
+  ],
+  "require_learned_baselines": [],
+  "planned_final_groups": 1000
+ },
+ "population_definition": "Everyday photographs from COCO val2017, each shrunk by 0.5 with its aspect ratio kept (about 320x240), stored losslessly, one image per group. The final holds only images never used in this project; training, calibration and development may include images used in earlier image development. The claim is against conventional image codecs only (contract-targeted JPEG, WebP, AVIF and JPEG XL), not learned codecs.",
+ "independence_review_reference": null,
+ "baseline_review_reference": null,
+ "independent_test_custody_reference": null,
+ "data_split": {
+  "recipe": "coco",
+  "scale": 0.5,
+  "limit": 5000,
+  "fractions": {
+   "train": 0.7,
+   "calibration": 0.06,
+   "development": 0.04,
+   "final": 0.2
+  },
+  "seed": 6151,
+  "one_per_group": true,
+  "used_groups_sha256": "9a9de33570c72453c740652668a3442e58863607cd41fc117acd65a0835facfb"
+ }
+}

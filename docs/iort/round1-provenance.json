@@ -1,0 +1,41 @@
+{
+ "generator": "iort-smart-home/1",
+ "code_commit": "aabda4bb5ba3904207058599a0ac09e42138a62e",
+ "seed": 20261130,
+ "episodes": [
+  0,
+  3000
+ ],
+ "records": 682537,
+ "activities": {
+  "fall": 464,
+  "fetch": 748,
+  "find": 441,
+  "medication": 454,
+  "tea": 433,
+  "visitor": 460
+ },
+ "message_types": {
+  "hub/alert": 663,
+  "hub/notify": 3577,
+  "hub/task": 16032,
+  "iot/iot": 57861,
+  "manipulator/ft": 86332,
+  "manipulator/grip": 3270,
+  "manipulator/joints": 95667,
+  "manipulator/phase": 9810,
+  "manipulator/tcp": 45567,
+  "mobile_robot/det": 80203,
+  "mobile_robot/nav": 36680,
+  "mobile_robot/odom": 131528,
+  "mobile_robot/say": 168,
+  "mobile_robot/scan": 65184,
+  "mobile_robot/state": 8832,
+  "wearable/ack": 2341,
+  "wearable/fall": 464,
+  "wearable/intent": 2347,
+  "wearable/vitals": 36011
+ },
+ "manifest_sha256": "b81f02cc99492c1e463c2442632b8192d379d4d24867acde93971ac2c82d5644",
+ "numpy": "2.5.4"
+}

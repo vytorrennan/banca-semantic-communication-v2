@@ -1,0 +1,1 @@
+{"semcom": {"rows": 1073100, "rejected": 307506}, "conv": {"rows": 153300, "rejected": 68900}, "ldpc5g": {"rows": 459900, "rejected": 178954}, "polar5g": {"rows": 306600, "rejected": 139626}, "rs": {"rows": 229950, "rejected": 130521}, "precheck": {"problems": []}}

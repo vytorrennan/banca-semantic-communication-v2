@@ -1,0 +1,1 @@
+{"note":"The first merge ran out of memory after the ledger was spent; rows were merged again from the same completed shards by tools/official.py finish (no final trial was re-run).","shards":["/content/official/structured-fin-s0","/content/official/structured-fin-s1","/content/official/structured-fin-s2"]}

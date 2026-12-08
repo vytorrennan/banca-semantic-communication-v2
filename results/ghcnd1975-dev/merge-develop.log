@@ -1,0 +1,4 @@
+Evidence still missing for an established status; supply it in the protocol or later with report --attestation (this does not stop --fail-fast): 2 problem(s)
+  - target population or group-independence justification is not independently reviewed
+  - baseline coverage/currentness has no independent review reference
+rc=0
